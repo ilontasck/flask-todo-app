@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flask Todo App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">Flask + JSON</p>
+      <h1>Todo App</h1>
+      <p>{{ open_count }} open task{{ '' if open_count == 1 else 's' }}</p>
+    </header>
+
+    <form class="add-form" action="{{ url_for('add_todo') }}" method="post">
+      <label class="sr-only" for="title">New task</label>
+      <input id="title" name="title" type="text" placeholder="Add a task" required>
+      <button type="submit">Add</button>
+    </form>
+
+    <ul class="todo-list">
+      {% for todo in todos %}
+      <li class="todo-item {{ 'is-done' if todo.done else '' }}">
+        <form action="{{ url_for('toggle_todo', todo_id=todo.id) }}" method="post">
+          <button class="check-button" type="submit" aria-label="Toggle {{ todo.title }}">
+            {{ '✓' if todo.done else '' }}
+          </button>
+        </form>
+        <span>{{ todo.title }}</span>
+        <form action="{{ url_for('delete_todo', todo_id=todo.id) }}" method="post">
+          <button class="delete-button" type="submit" aria-label="Delete {{ todo.title }}">x</button>
+        </form>
+      </li>
+      {% else %}
+      <li class="empty">No tasks yet.</li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
